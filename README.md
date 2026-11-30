@@ -38,7 +38,30 @@ The quickest way is to give the repo link to an agent running in Herdr:
 
 > Read ~/.config/herdr-app/AGENTS.md, then add this layout: https://github.com/sawan-swish/herdr-config
 
-To install by hand on macOS, with Herdr open:
+### Set up with Claude Code
+
+Open Claude Code in a terminal inside Herdr and paste this:
+
+```text
+Set up the Herdr config from https://github.com/sawan-swish/herdr-config on this Mac. Herdr's home is ~/.config/herdr-app (or $HERDR_APP_HOME), and Herdr must stay open.
+
+1. Read ~/.config/herdr-app/AGENTS.md and this repo's README.md first.
+2. Clone the repo to a temp folder. Before writing anything, back up ~/.config/herdr-app/keys.json, settings.json and layouts/ into ~/.config/herdr-app/backup-<date>/.
+3. Tell me which of these mods reach the network, run programs or read files outside their own folder, then wait for my go-ahead.
+4. Check what's installed: Homebrew, git, Xcode command line tools (xcode-select -p), and `zed` (optional). Install the font with `brew install --cask font-geist-mono-nerd-font`.
+5. Install gitview first, from https://github.com/ChmaraX/herdr-gitview: run its herdr-app/install.sh. It builds the binary and writes mods/gitview/config.json.
+6. Copy this repo's mods/, layouts/ and themes/ into Herdr's home. This repo's gitview files go over the ones gitview just installed. For any other mod or layout whose name is already taken, ask me before replacing it.
+7. Don't overwrite my keys.json or settings.json. Merge this repo's keys into mine, and ask me about every key I already use for something else. Take the theme and font from this repo's settings.json, and ask before changing any other setting.
+8. Build Better Alerts' notifier: clone https://github.com/munza/herdr-mods and run better-alerts/helper/build.sh.
+9. Run `herdr-app check <mod folder>` on every mod you copied and fix anything that fails. Then run `herdr-app do layout.switch --name mocha` and confirm `herdr-app status` shows no errors.
+10. Ask me whether I want the notch app (notch-app/build.sh, macOS 14+).
+
+Finish by telling me what you installed, what you skipped, and how to undo it: ctrl-shift-l switches layouts, and the backup folder has my old files.
+```
+
+### Install by hand
+
+On macOS, with Herdr open:
 
 ```sh
 # 1. Font
