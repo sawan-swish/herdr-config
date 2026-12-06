@@ -6,7 +6,7 @@ My setup for the [Herdr](https://herdr.dev) desktop app: a Catppuccin Mocha layo
 
 | Path | What it is |
 | --- | --- |
-| `layouts/mocha.json` | The layout. Sidebar on the left with spaces, agents and Claude usage. Tabs and actions along the top. Panels on the right for Files, Git and Devices. Status bar along the bottom with resources and ports. |
+| `layouts/mocha.json` | The layout. Sidebar on the left with spaces, agents and Claude usage. Herdr's new-style tabs and Actions along the top, with the terminal and its pane headers (folder and branch) on one rounded sheet. Panels on the right for Files, Git and Devices. Status bar along the bottom with resources and ports. |
 | `themes/catppuccin-mocha.json` | The colour theme. |
 | `settings.json` | Theme, font (GeistMono Nerd Font Mono, 13 px) and terminal settings. |
 | `keys.json` | Key bindings. ⌘K shows every key. |
@@ -23,6 +23,7 @@ Made for this setup:
 
 Other people's mods, some changed:
 
+- **mocha-tabs**: Herdr's own tab bar from 0.1.19 (`sheet-tabs`, Apache-2.0, [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app)), where the active tab joins the terminal below it. I changed the panel buttons to Files, Git and Devices.
 - **gitview** and `gitview-*`: the Git panel, from [ChmaraX/herdr-gitview](https://github.com/ChmaraX/herdr-gitview) (MIT). I added an Open in Zed button on changed files.
 - **claude-usage**: from [PostHog/herdr](https://github.com/PostHog/herdr/tree/main/claude-usage) (MIT). I made it collapsible.
 - **t3-actions**, **live-ports**, **resources**: from [VladTemp27/herdr-mods](https://github.com/VladTemp27/herdr-mods) (Apache-2.0). Actions now finds `package.json` scripts and Makefile targets, and you can pin one to save it as an action.
