@@ -152,7 +152,7 @@ export function diffArgs(view, { dark, unfold, unless = null }) {
 }
 
 // Status letter colors, by theme role.
-export const LETTER_COLOR = { M: "blocked", A: "ansi2", U: "ansi2", D: "ansi1", R: "ansi4", "!": "ansi1" };
+export const LETTER_COLOR = { M: "ansi3", A: "ansi2", U: "ansi2", D: "ansi1", R: "ansi4", "!": "ansi1" };
 
 // Syntax colors come in a dark and a light set, by the theme's background.
 export function isDark(hex) {

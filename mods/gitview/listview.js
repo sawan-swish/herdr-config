@@ -3,12 +3,18 @@
 // stage +, unstage −, discard ↺ on the hovered or selected row, a folder or
 // a whole section. Rows in, elements out; the view passes the handlers.
 
-import { div } from "gpui-kit";
+import { div, image } from "gpui-kit";
+import { FOLDERS, FOLDERS_OPEN } from "./folder-icons.js";
 import { h_flex } from "gpui-base";
 import { opsFor } from "./actions.js";
 import { icon, iconButton, letter, lineCounts, pathLabel } from "./chrome.js";
 
 export const ROW = 28;
+
+function folderIcon(row) {
+  const n = row.name.split("/").pop().toLowerCase();
+  return row.collapsed ? FOLDERS[n] ?? "folder" : FOLDERS_OPEN[n] ?? "folder-open";
+}
 const HEADER = 28;
 const INDENT = 16;
 
@@ -67,7 +73,7 @@ export function renderRow(row, ctx) {
   if (row.kind === "dir") {
     return base
       .child(icon(`chevron-${row.collapsed ? "right" : "down"}`, 12, t.dim))
-      .child(icon("folder", 14, t.muted))
+      .child(image(`mods/material-files/icons/${folderIcon(row)}.svg`).size(16).flex_none())
       .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).child(row.name))
       .when(!tools, (e) => e.child(div().flex_none().text_size(11).text_color(t.dim).child(String(row.count))))
       .when(tools, (e) => e.child(actions(t, row, " folder", ctx)));

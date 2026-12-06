@@ -4,3 +4,4 @@ node_modules/
 mods/gitview/bin/
 mods/gitview/config.json
 mods/better-alerts/bin/
+.cache/

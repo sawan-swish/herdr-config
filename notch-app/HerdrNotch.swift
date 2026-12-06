@@ -67,6 +67,7 @@ func run(_ path: String, _ args: [String]) async -> String? {
   var agents: [Agent] = []
   var finished: Agent?
   var hovering = false
+  var tucked = false
   private var finishedAt: Date?
 
   var active: [Agent] { agents.filter { $0.status == "working" || $0.status == "blocked" } }
@@ -172,13 +173,14 @@ struct IslandView: View {
   let notch: CGSize
   static let wing: CGFloat = 78
   static let expandedWidth: CGFloat = 470
+  static let padX: CGFloat = 16
 
   static func size(for island: Island, notch: CGSize) -> CGSize {
     if island.hovering {
       let rows = max(1, island.active.count + (island.finished == nil ? 0 : 1))
-      return CGSize(width: max(expandedWidth, notch.width + 2 * wing), height: notch.height + 14 + CGFloat(rows) * 50)
+      return CGSize(width: max(expandedWidth, notch.width + 2 * wing) + 2 * padX, height: notch.height + 14 + CGFloat(rows) * 50)
     }
-    return island.lead == nil ? notch : CGSize(width: notch.width + 2 * wing, height: notch.height)
+    return island.lead == nil || island.tucked ? notch : CGSize(width: notch.width + 2 * (wing + padX), height: notch.height)
   }
 
   var body: some View {
@@ -187,8 +189,8 @@ struct IslandView: View {
       compact.frame(height: notch.height)
       if island.hovering { list.transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top))) }
     }
-    .frame(width: size.width - 12, height: size.height, alignment: .top)
-    .padding(.horizontal, 6)
+    .frame(width: max(0, size.width - 2 * Self.padX), height: size.height, alignment: .top)
+    .padding(.horizontal, Self.padX)
     .background(NotchShape(bottom: island.hovering ? 24 : 12).fill(.black))
     .clipShape(NotchShape(bottom: island.hovering ? 24 : 12))
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -198,7 +200,7 @@ struct IslandView: View {
   }
 
   @ViewBuilder var compact: some View {
-    if let lead = island.lead {
+    if let lead = island.lead, !island.tucked {
       HStack(spacing: 0) {
         HStack(spacing: 6) {
           leading(lead)
@@ -352,8 +354,11 @@ typealias CGSSpaceID = UInt64
   func track() {
     let size = IslandView.size(for: island, notch: notchRect.size)
     let rect = CGRect(x: notchRect.midX - size.width / 2, y: notchRect.maxY - size.height, width: size.width, height: size.height)
-    let inside = rect.insetBy(dx: -4, dy: -4).contains(NSEvent.mouseLocation)
+    let m = NSEvent.mouseLocation
+    let inside = island.hovering ? rect.insetBy(dx: -4, dy: -4).contains(m) : notchRect.insetBy(dx: -4, dy: -4).contains(m)
+    let tucked = !inside && m.y >= notchRect.minY && abs(m.x - notchRect.midX) < 600
     if inside != island.hovering { island.hovering = inside }
+    if tucked != island.tucked { island.tucked = tucked }
     panel.ignoresMouseEvents = !inside
   }
 }
